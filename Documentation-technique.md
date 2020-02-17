@@ -43,7 +43,12 @@ Le _GameManager_ propose une fonction qui permet de charger une scène de façon
 Il existe des chargements de scène qui nécessitent des traitement particuliers. C'est cas particulier sont :
 
 -Chargement du Menu principal :
-La scène du menu principal rassemble plusieurs canvas que l'on affiche ou non, en fonction de là où le joueur se trouve dans le menu. Ainsi, il est nécessaire quand on charge le menu, de savoir quel est le canvas que l'on souhaite charger, afin de se rendre des différents endroits du menu. Pour cela il faut fournir les informations via l'objet `LoadingMenuInfo`. 
+
+La scène du menu principal rassemble plusieurs canvas que l'on affiche ou non, en fonction de là où le joueur se trouve dans le menu. Ainsi, il est nécessaire quand on charge le menu, de savoir quel est le canvas que l'on souhaite charger, afin de se rendre des différents endroits du menu. Pour cela il faut fournir les informations via l'objet `LoadingMenuInfo` à la fonction `LoadMenu`.
+
+```cs
+    public void LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)
+```
 
 ```cs
 public class LoadingMenuInfo
@@ -60,6 +65,7 @@ Les indices des différentes scènes étant :
 |       1       | Menu Saves     |
 |       2       | Menu Chapters  |
 
+On peut ensuite en appelant `GameManager.Insance.LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)`{:.cs}
 
 ### Sauvegarde du jeu
 
