@@ -93,7 +93,7 @@ On peut ensuite en appelant `GameManager.Insance.LoadChapter(string sceneName, L
 
 De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de gérer la lecture et l'écriture des fichiers de sauvegarde. Pour cela il implémente les fonctions ci dessous :
 
-- Lecture : On entend par Lecture du fichier de sauvegarde, le fait d'aller lire le fichier _.json_ contenant les informations de la sauvegarde, afin de construire nos données et de les stocker dans le _GameManager_.
+#### Lecture : On entend par Lecture du fichier de sauvegarde, le fait d'aller lire le fichier _.json_ contenant les informations de la sauvegarde, afin de construire nos données et de les stocker dans le _GameManager_.
 
 ```cs
     public void LoadSaveFile(int save)
@@ -124,7 +124,7 @@ De la même manière que le _GameManager_ le _SaveManager_ est un singleton stat
     }
 ```
 
-- Écriture : On entend par écriture, le fait de récupérer les données du _GameManager_, de les serialiser et de les écrire sur le fichier de sauvegarde.
+#### Écriture : On entend par écriture, le fait de récupérer les données du _GameManager_, de les serialiser et de les écrire sur le fichier de sauvegarde.
 
 ```cs
     public void WriteSaveFile()
@@ -157,6 +157,10 @@ private IEnumerator WriteSaveFileAsync()
             Debug.LogWarning("WARN : SaveManager.WriteSaveFile: GameManager.CurrentSave is not set. Not saving.");
         }
 ```
+
+#### Création de nouveaux fichier de sauvegarde :
+
+#### Surpression d'un fichier de sauvegarde :
 
 ### Mode debug
 
