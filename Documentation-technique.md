@@ -54,11 +54,14 @@ public class LoadingMenuInfo
 ```
 Les indices des différentes scènes étant :
 
-| Indice |     Scène    |
-| -------|: -------------: |
-| 0      |        1        |
-| 1      |        2        |
-| 2      |        3        |
+
+| Indice        |     Scène       |
+| ------------- |: -------------: |
+| 0             |Menu Principal   |
+| 1             |Menu Saves       |
+| 2             |Menu Chapitres   |
+
+
 ### Sauvegarde du jeu
 
 Le _GameManager_ gère la sauvegarde du jeu. Elle se fait en lisant et écrivant dans un fichier json. Les méthodes ci dessous servent à manipuler le fichier de sauvegarde .
