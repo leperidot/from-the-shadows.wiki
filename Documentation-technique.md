@@ -56,7 +56,7 @@ Les indices des différentes scènes étant :
 
 
 | Indice        |     Scène       |
-| ------------- |: -------------: |
+| :-------------: |: -------------: |
 | 0             |Menu Principal   |
 | 1             |Menu Saves       |
 | 2             |Menu Chapitres   |
