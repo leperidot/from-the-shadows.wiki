@@ -40,9 +40,10 @@ Le _GameManager_ propose une fonction qui permet de charger une scène de façon
 
 #### Cas particuliers
 
-Il existe des chargements de scène qui nécessitent des traitement particuliers. C'est cas particulier sont :
+Il existe des chargements de scène qui nécessitent des traitement particuliers. C'est cas particulier sont:
 
--Chargement du Menu principal :
+
+- Chargement du Menu principal :
 
 La scène du menu principal rassemble plusieurs canvas que l'on affiche ou non, en fonction de là où le joueur se trouve dans le menu. Ainsi, il est nécessaire quand on charge le menu, de savoir quel est le canvas que l'on souhaite charger, afin de se rendre des différents endroits du menu. Pour cela il faut fournir les informations via l'objet `LoadingMenuInfo` à la fonction `LoadMenu()`.
 
@@ -67,7 +68,8 @@ Les indices des différentes scènes étant :
 
 On peut ensuite en appelant `GameManager.Insance.LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)`.
 
--Chargement d'un chapitre :
+
+- Chargement d'un chapitre :
 
 Par défaut, le chargement d'un chapitre nous emmène automatiquement au premier tableau du chapitre. Cependant, on veut pouvoir choisir dans quel tableau le joueur est placé quand il lance le chapitre. Ce qui lui permet, depuis le menu du choix des niveaux, de choisir n'importe quel niveau paris ceux débloqués. Il faut alors utiliser la fonction `LoadChapter()` en lui précisant les bonnes `LoadingChapterInfo`.
 
@@ -89,29 +91,71 @@ On peut ensuite en appelant `GameManager.Insance.LoadChapter(string sceneName, L
 
 ### SaveManager.cs
 
-De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de g
+De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de gérer la lecture et l'écriture des fichiers de sauvegarde. Pour cela il implémente les fonctions ci dessous :
 
-Pour lire le fichier de sauvegarde et stocker les infos en mémoire du GameManager.
+- Lecture : On entend par Lecture du fichier de sauvegarde, le fait d'aller lire le fichier _.json_ contenant les informations de la sauvegarde, afin de construire nos données et de les stocker dans le _GameManager_.
+
 ```cs
-    /// <summary>
-    /// Read the SaveFile and store levels data in memory (GameManager.chapters)
-    /// </summary>
-    private void LoadSaveFile()
+    public void LoadSaveFile(int save)
     {
-    ...
+        StartCoroutine(LoadSaveFileAsync(save));
+    }
+
+    static IEnumerator LoadSaveFileAsync(int saveIndex)
+    {
+        bool finished = false;
+
+        while (!finished)
+        {
+            GameManager.Instance.Loading = true;
+
+            string json = File.ReadAllText(Application.persistentDataPath + "/Saves/SaveFile" + saveIndex + ".json");
+
+            Save createdSave = JsonUtility.FromJson<Save>(json);
+            FileInfo fileInfo = new FileInfo(Application.persistentDataPath + "/Saves/SaveFile" + saveIndex + ".json");
+            createdSave.LastOpenDate = new SerializableDate(fileInfo.LastWriteTime);
+            GameManager.Instance.Saves[saveIndex] = createdSave;
+            Debug.Log("Save " + saveIndex + " loaded : " + createdSave.Print());
+
+            finished = true;
+        }
+        yield return null;
+        GameManager.Instance.Loading = false;
     }
 ```
 
+- Écriture : On entend par écriture, le fait de récupérer les données du _GameManager_, de les serialiser et de les écrire sur le fichier de sauvegarde.
 
-Pour sauvegarder le jeu (écrire sur le fichier de sauvegarde avec les nouvelles données)
 ```cs
-    /// <summary>
-    /// Write the SaveFile based on the new data in GameManager.Chapters
-    /// </summary>
-    private void WriteSaveFile()
+    public void WriteSaveFile()
     {
-    ...
+        StartCoroutine(WriteSaveFileAsync());
     }
+
+private IEnumerator WriteSaveFileAsync()
+    {
+        bool finished = false;
+
+        if (GameManager.Instance.CurrentSave != -1)
+        {
+            while (!finished)
+            {
+                int currentSave = GameManager.Instance.CurrentSave;
+
+                StreamWriter stream = new StreamWriter(Application.persistentDataPath + "/Saves/SaveFile" + GameManager.Instance.CurrentSave + ".json");
+                //string jsonString = JsonConvert.SerializeObject(GameManager.Instance.Saves[currentSave]);
+                string jsonString = JsonUtility.ToJson(GameManager.Instance.Saves[currentSave], true);
+                stream.Write(jsonString);
+                stream.Close();
+
+                finished = true;
+                yield return null;
+            }
+        }
+        else
+        {
+            Debug.LogWarning("WARN : SaveManager.WriteSaveFile: GameManager.CurrentSave is not set. Not saving.");
+        }
 ```
 
 ### Mode debug
