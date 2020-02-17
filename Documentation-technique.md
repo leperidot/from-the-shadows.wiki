@@ -3,13 +3,19 @@
 - Physique custom (il faut vérifier s'ils ont peut utiliser des Rigidbody en kinematique pour pouvoir conserver les trigger).
 - Gestion des slopes.
 
-## Game Manager
+## GameManager.cs
 
-Le _GameManager_ est un singleton qui se charge de stocker les données qui doivent persister quelque soit la Scène dans laquelle on est.
+Le _GameManager_ est un singleton static qui stock et gère les données communes à toutes les scène du jeu. Ses principales fonctions sont décrites si dessous.
 
-On l'accède avec l'attribut static `GameManager.Instance`.
+On l’accéde avec l'attribut static `GameManager.Instance` suivi de la fonction que l'on souhaite appeler.
 
 ### Stockage des niveaux du jeu
+
+Au lancement du jeu tous les fichiers de sauvegardes sont chargés et stockés dans le GameManager.
+
+```cs
+private Save[] saves = new Save[3]; //store all saves of the game
+```
 
 C'est notamment le _GameManager_ qui stock les infos sur le niveaux du jeu. On y accède avec : `GameManager.Instance.GetChapters();`.
 
