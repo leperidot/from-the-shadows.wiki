@@ -54,8 +54,8 @@ public class LoadingMenuInfo
 ```
 Les indices des différentes scènes étant :
 
-| First Header  | Second Header |
-| ------------- | ------------- |
+|    Indice     |     Scène     |
+| ------------ | ------------- |
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
 
