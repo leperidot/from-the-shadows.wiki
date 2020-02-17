@@ -55,7 +55,7 @@ public class LoadingMenuInfo
 Les indices des différentes scènes étant :
 
 |    Indice     |     Scène     |
-| ------------ | ------------- |
+| :------------: | ------------- |
 | Content Cell  | Content Cell  |
 | Content Cell  | Content Cell  |
 
