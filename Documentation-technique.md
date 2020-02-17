@@ -54,12 +54,10 @@ public class LoadingMenuInfo
 ```
 Les indices des différentes scènes étant :
 
-
-| Indice        |     Scène       |
-| :-------------: |: -------------: |
-| 0             |Menu Principal   |
-| 1             |Menu Saves       |
-| 2             |Menu Chapitres   |
+| First Header  | Second Header |
+| ------------- | ------------- |
+| Content Cell  | Content Cell  |
+| Content Cell  | Content Cell  |
 
 
 ### Sauvegarde du jeu
