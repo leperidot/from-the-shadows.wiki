@@ -65,7 +65,7 @@ Les indices des différentes scènes étant :
 |       1       | Menu Saves     |
 |       2       | Menu Chapters  |
 
-On peut ensuite en appelant `GameManager.Insance.LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)`{:.cs}
+On peut ensuite en appelant `GameManager.Insance.LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)`{.cs}
 
 ### Sauvegarde du jeu
 
