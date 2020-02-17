@@ -55,9 +55,10 @@ public class LoadingMenuInfo
 Les indices des différentes scènes étant :
 
 |    Indice     |     Scène     |
-| :------------: | ------------- |
-| Content Cell  | Content Cell  |
-| Content Cell  | Content Cell  |
+| :------------: | :-------------: |
+|       0       | Menu Principal  |
+|       1       | Menu Saves     |
+|       2       | Menu Chapters  |
 
 
 ### Sauvegarde du jeu
