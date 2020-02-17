@@ -44,7 +44,7 @@ Il existe des chargements de scène qui nécessitent des traitement particuliers
 
 -Chargement du Menu principal :
 
-La scène du menu principal rassemble plusieurs canvas que l'on affiche ou non, en fonction de là où le joueur se trouve dans le menu. Ainsi, il est nécessaire quand on charge le menu, de savoir quel est le canvas que l'on souhaite charger, afin de se rendre des différents endroits du menu. Pour cela il faut fournir les informations via l'objet `LoadingMenuInfo` à la fonction `LoadMenu`.
+La scène du menu principal rassemble plusieurs canvas que l'on affiche ou non, en fonction de là où le joueur se trouve dans le menu. Ainsi, il est nécessaire quand on charge le menu, de savoir quel est le canvas que l'on souhaite charger, afin de se rendre des différents endroits du menu. Pour cela il faut fournir les informations via l'objet `LoadingMenuInfo` à la fonction `LoadMenu()`.
 
 ```cs
     public void LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)
@@ -65,11 +65,31 @@ Les indices des différentes scènes étant :
 |       1       | Menu Saves     |
 |       2       | Menu Chapters  |
 
-On peut ensuite en appelant `GameManager.Insance.LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)`{cs}
+On peut ensuite en appelant `GameManager.Insance.LoadMenu(string sceneName, LoadingMenuInfo loadingInfo)`.
 
-### Sauvegarde du jeu
+-Chargement d'un chapitre :
 
-Le _GameManager_ gère la sauvegarde du jeu. Elle se fait en lisant et écrivant dans un fichier json. Les méthodes ci dessous servent à manipuler le fichier de sauvegarde .
+Par défaut, le chargement d'un chapitre nous emmène automatiquement au premier tableau du chapitre. Cependant, on veut pouvoir choisir dans quel tableau le joueur est placé quand il lance le chapitre. Ce qui lui permet, depuis le menu du choix des niveaux, de choisir n'importe quel niveau paris ceux débloqués. Il faut alors utiliser la fonction `LoadChapter()` en lui précisant les bonnes `LoadingChapterInfo`.
+
+```cs
+   public void LoadChapter(string sceneName, LoadingChapterInfo loadingInfo)
+```
+
+```cs
+public class LoadingChapterInfo
+{
+    private int startLevelIndex;
+...
+}
+```
+L'indice `startLevelIndex` étant l'indice du tableau auquel on souhaiterait commencer.
+
+On peut ensuite en appelant `GameManager.Insance.LoadChapter(string sceneName, LoadingChapterInfo loadChapterInfo)`.
+
+
+### SaveManager.cs
+
+De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de g
 
 Pour lire le fichier de sauvegarde et stocker les infos en mémoire du GameManager.
 ```cs
@@ -135,3 +155,5 @@ Plusieurs approches :
 - Voxeliser la colision, découper la plateforme en plusieurs petit box collider (peu probable).
 
 
+
+***
