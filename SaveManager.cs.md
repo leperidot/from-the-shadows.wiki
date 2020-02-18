@@ -1,5 +1,67 @@
-De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de gérer la lecture et l'écriture des fichiers de sauvegarde. Pour cela il implémente les fonctions ci dessous :
+De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de gérer tout ce qui touche aux fichiers de sauvegarde.
 
+De façon à ce que les fichiers de sauvegarde, soient persistants, locaux et non altérés par le build du jeu, sont stockés dans le chemin donné par la fonction `Application.persistentDataPath` qui de base renvoie _"C:\Users\*nomUtilisateur*\AppData"_ 
+
+### Création de nouveaux fichier de sauvegarde :
+
+```cs
+    public void CreateSaveFile(int save, int nbPlayer)
+    {
+        //création du file
+        StreamWriter streamWriter = File.CreateText(Application.persistentDataPath + "/Saves/SaveFile" + save + ".json");
+
+        //création des dictionnaires de metadonnées
+        StringIntDictionary mInt = new StringIntDictionary();
+        mInt.Add("jumpNumber1", 0);
+        mInt.Add("jumpNumber2", 0);
+        mInt.Add("playerDeath1", 0);
+        mInt.Add("playerDeath2", 0);
+
+        StringFloatDictionary mFloat = new StringFloatDictionary();
+        mFloat.Add("distance1", 0);
+        mFloat.Add("distance2", 0);
+        mFloat.Add("totalTimePlayed", 0);
+
+        //On créer les chapitres et les tableaux, puis on l'écrit sur le nouveau fichier.
+        List<Level> lvlChap0 = new List<Level>();
+        lvlChap0.Add(new Level(false, new bool[] { false }));
+        lvlChap0.Add(new Level(false, new bool[] { false }));
+        lvlChap0.Add(new Level(false, new bool[] { false }));
+
+        List<Level> lvlChap1 = new List<Level>();
+        lvlChap1.Add(new Level(false, new bool[] { false }));
+
+        List<Chapter> chapters = new List<Chapter>();
+        chapters.Add(new Chapter(lvlChap0));
+        chapters.Add(new Chapter(lvlChap1));
+        chapters.Add(new Chapter(lvlChap1));
+        chapters.Add(new Chapter(lvlChap1));
+        chapters.Add(new Chapter(lvlChap1));
+
+        //enfin, on créer la save qui contient toutes les informations
+        Save createdSave = new Save(chapters, nbPlayer, mInt, mFloat, new SerializableDate(DateTime.Now));
+
+
+        string saveFileContent = JsonUtility.ToJson(createdSave, true);
+
+        //On rempli le nouveau SaveFile
+        streamWriter.Write(saveFileContent);
+        streamWriter.Close();
+
+        LoadSaveFile(save);
+    }
+```
+### Surpression d'un fichier de sauvegarde :
+
+On supprime simplement le fichier _.json_ dans l'exploration de fichier.
+
+```cs
+    public void DeleteSaveFile(int save)
+    {
+        File.Delete(Application.persistentDataPath + "/Saves/SaveFile" + save + ".json");
+        GameManager.Instance.Saves[save] = null;
+    }
+```
 ### Lecture : 
 
 On entend par Lecture du fichier de sauvegarde, le fait d'aller lire le fichier _.json_ contenant les informations de la sauvegarde, afin de construire nos données et de les stocker dans le _GameManager_.
@@ -32,6 +94,10 @@ On entend par Lecture du fichier de sauvegarde, le fait d'aller lire le fichier 
         GameManager.Instance.Loading = false;
     }
 ```
+
+Nous avons fait le choix de lire et de stocker tous les fichiers de sauvegarde au lancement du jeu, de façon à ne pas avoir à les load at run time. Pour cela on utilise la fonction `LoadAllSaveFiles()`.
+
+Note : lors du premier lancement du jeu , le dossier _"C:\Users\*nomUtilisateur*\AppData"_ ne contient 
 
 ### Écriture : 
 
@@ -69,6 +135,3 @@ private IEnumerator WriteSaveFileAsync()
         }
 ```
 
-### Création de nouveaux fichier de sauvegarde :
-
-### Surpression d'un fichier de sauvegarde :
