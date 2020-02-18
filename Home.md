@@ -1,1 +1,1 @@
-Welcome to the from-the-shadows wiki!
+Coucou, comment ça va ?
