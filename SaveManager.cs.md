@@ -143,7 +143,7 @@ Nous avons fait le choix de lire et de stocker tous les fichiers de sauvegarde a
     }
 ```
 
-Note : lors du premier lancement du jeu , le dossier _"C:\Users\*nomUtilisateur*\AppData"_ ne contient 
+Note : lors du premier lancement du jeu , le dossier _"C:\Users\*nomUtilisateur*\AppData"_ ne contient pas le dossier _"Saves/"_, on le créer alors a ce moment là.
 
 ### Écriture : 
 
