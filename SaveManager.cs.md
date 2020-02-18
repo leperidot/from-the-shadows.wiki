@@ -97,6 +97,52 @@ On entend par Lecture du fichier de sauvegarde, le fait d'aller lire le fichier 
 
 Nous avons fait le choix de lire et de stocker tous les fichiers de sauvegarde au lancement du jeu, de façon à ne pas avoir à les load at run time. Pour cela on utilise la fonction `LoadAllSaveFiles()`.
 
+```cs
+    public void LoadAllSaveFiles()
+    {
+        StartCoroutine(LoadAllsaveFilesAsync());
+    }
+
+    /// <summary>
+    /// Asynchromously loads all the saves
+    /// </summary>
+    /// <returns></returns>
+    private IEnumerator LoadAllsaveFilesAsync()
+    {
+        GameManager.Instance.Loading = true;
+        bool finished = false;
+
+        while (!finished)
+        {
+            if (!Directory.Exists(Application.persistentDataPath + "/Saves"))
+            {
+                Directory.CreateDirectory(Application.persistentDataPath + "/Saves");
+            }
+            DirectoryInfo directoryInfo = new DirectoryInfo(Application.persistentDataPath + "/Saves/");
+            FileInfo[] filesInfo = directoryInfo.GetFiles();
+            foreach (FileInfo f in filesInfo)
+            {
+                switch (f.Name)
+                {
+                    case "SaveFile0.json":
+                        LoadSaveFile(0);
+                        break;
+                    case "SaveFile1.json":
+                        LoadSaveFile(1);
+                        break;
+                    case "SaveFile2.json":
+                        LoadSaveFile(2);
+                        break;
+                }
+            }
+            finished = true;
+            yield return null;
+        }
+
+        GameManager.Instance.Loading = false;
+    }
+```
+
 Note : lors du premier lancement du jeu , le dossier _"C:\Users\*nomUtilisateur*\AppData"_ ne contient 
 
 ### Écriture : 
