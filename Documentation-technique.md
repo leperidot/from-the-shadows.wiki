@@ -4,8 +4,8 @@ Certains tags sont utilisés pour identifier des objets dans le code. Ils sont n
 
 |    Tag     |     Explication     |
 | :------------: | :-------------: |
-|       0       | Menu Principal  |
-|       1       | Menu Saves     |
-|       2       | Menu Chapters  |
+|       CU Level       | Menu Principal  |
+|       CU Triggers       | Menu Saves     |
+|       CU InvisibleWalls    | Menu Chapters  |
 
 # Layers :
