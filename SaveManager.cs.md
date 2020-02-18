@@ -1,6 +1,6 @@
 De la même manière que le _GameManager_ le _SaveManager_ est un singleton static mais lui, permet de gérer tout ce qui touche aux fichiers de sauvegarde.
 
-De façon à ce que les fichiers de sauvegarde, soient persistants, locaux et non altérés par le build du jeu, sont stockés dans le chemin donné par la fonction `Application.persistentDataPath` qui de base renvoie _"C:\Users\*nomUtilisateur*\AppData"_ 
+De façon à ce que les fichiers de sauvegarde, soient persistants, locaux et non altérés par le build du jeu, sont stockés dans le chemin donné par la fonction `Application.persistentDataPath` qui de base renvoie _"C:\Users\\*nomUtilisateur*\AppData"_ 
 
 ### Création de nouveaux fichier de sauvegarde :
 
