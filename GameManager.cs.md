@@ -81,3 +81,6 @@ L'indice `startLevelIndex` étant l'indice du tableau auquel on souhaiterait com
 
 On peut ensuite en appelant `GameManager.Insance.LoadChapter(string sceneName, LoadingChapterInfo loadChapterInfo)`.
 
+## Mode debug
+
+Le _GameManager_ permet d'afficher un canvas affichant toutes les informations nécessaires au debug du jeu, en appuyant sur la combinaison de touches "altgr + D"
