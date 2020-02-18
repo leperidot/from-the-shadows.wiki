@@ -4,7 +4,7 @@ Certains tags sont utilisés pour identifier des objets dans le code. Ils sont n
 
 |    Tag     |     Explication     |
 | :------------: | :-------------: |
-|       CU Level       | Menu Principal  |
+|       CU Level       | Tag utilisé dans l'outil de construction de nouveau pour identifier le GameObject parent "Level" représentant un tableau.  |
 |       CU Triggers       | Menu Saves     |
 |       CU InvisibleWalls    | Menu Chapters  |
 
