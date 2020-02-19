@@ -19,3 +19,4 @@ Note :
 |       Solid       | Contient les GameObject qui sont solides pour le joueur et la lumière.  |
 |       LayeredSolid       | Contient les GameObject qui ne sont solides que pour le joueur.     |
 |       DisLayeredSolid    | Contient les GameObject qui étaient sur le layer "LayeredSolid" mais qui ont été "désactivés". Exemple : une plateforme d'ombre qui est éclairée passera du layer "LayeredSolid" au layer "DisLayeredSolid" |
+|       TransparentSolid       | Contient les GameObject qui laisse passer la lumière mais qui sont solides pour le joueur.     |
