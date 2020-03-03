@@ -1,1 +1,0 @@
-Coucou, comment ça va ?
